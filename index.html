@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0b14">
+  <meta name="description" content="Walk the Duskyworks alley to explore projects, experience, and indie game development.">
+  <title>Duskyworks — The Alley</title>
+  <style>
+    html { background: #0d0b14; }
+    html.light-entry { background: #fff; }
+    #flash { display: none; position: fixed; inset: 0; z-index: 100; background: #fff; }
+    .light-entry #flash, #flash.active { display: grid; }
+    .light-entry #portfolio { visibility: hidden; }
+  </style>
+  <script>
+    if (location.hash === "#light") document.documentElement.classList.add("light-entry");
+  </script>
+  <link rel="icon" href="sprites/lamp.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main id="portfolio" class="site">
+    <header class="masthead">
+      <div>
+        <h1>Duskyworks<span>.</span></h1>
+        <p>A walkable portfolio</p>
+      </div>
+      <a class="profile" href="https://github.com/duskyworks">GitHub <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <section class="cabinet" aria-labelledby="alley-title">
+      <div class="cabinet-bar">
+        <h2 id="alley-title"><span class="status-lamp" aria-hidden="true"></span> The Alley</h2>
+        <span id="visited">0 / 4 explored</span>
+      </div>
+      <div class="game-window">
+        <canvas id="alley" width="480" height="220" tabindex="-1" aria-label="Rainy pixel-art alley with four portfolio stations" aria-describedby="controls">
+          This portfolio game requires Canvas support.
+        </canvas>
+        <div id="prompt" class="prompt" role="status" hidden></div>
+      </div>
+      <div class="control-deck" id="controls">
+        <div class="desktop-controls">
+          <span><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd> <span class="action">Walk</span></span>
+          <span><kbd>E</kbd> or <kbd>Space</kbd> <span class="action">Inspect</span></span>
+        </div>
+        <div class="touch-controls">
+          <button type="button" data-walk="left" aria-label="Walk left">←</button>
+          <button type="button" data-walk="right" aria-label="Walk right">→</button>
+          <button type="button" id="inspect">Inspect</button>
+        </div>
+      </div>
+    </section>
+
+    <ol class="station-list" aria-label="Alley stations">
+      <li data-station="projects">Projects</li>
+      <li data-station="experience">Experience</li>
+      <li data-station="amanah">Amanah</li>
+      <li data-station="light">Light_Switch</li>
+    </ol>
+  </main>
+
+  <dialog id="station-dialog" aria-labelledby="station-title">
+    <div class="dialog-bar">
+      <span id="station-device"></span>
+      <form method="dialog">
+        <button type="submit" aria-label="Close station" autofocus>[ Close ]</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <h2 id="station-title"></h2>
+      <div id="station-content"></div>
+    </div>
+  </dialog>
+
+  <template id="projects">
+    <a class="project" href="https://github.com/duskyworks/OpenMesh">
+      <strong>OpenMesh Studio</strong><span>3D mesh tooling</span><span aria-hidden="true">↗</span>
+    </a>
+    <a class="project" href="https://github.com/duskyworks/Hyades">
+      <strong>Hyades</strong><span>AI knowledge-graph workspace</span><span aria-hidden="true">↗</span>
+    </a>
+  </template>
+
+  <template id="experience">
+    <h3>KAF INFOTECH</h3>
+    <p class="experience-meta">AI/ML Intern · May–Oct 2024 · Mumbai</p>
+    <ul class="skill-grid" aria-label="Skills acquired" role="list">
+      <li>
+        <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+          <path d="M5 3h6v1h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2v1H5v-1H3v-1H2v-1H1V9H0V7h1V6h1V5h1V4h2zm0 2v1H3v1H2v2h1v1h2v1h6v-1h2V9h1V7h-1V6h-2V5z" fill-rule="evenodd"/>
+          <path d="M7 6h2v1h1v2H9v1H7V9H6V7h1z"/>
+        </svg>
+        <div><strong>Computer Vision</strong><span>YOLOv8 · Object Detection</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+          <path d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2zm0 2v1H4v6h1v1h6v-1h1V5h-1V4z" fill-rule="evenodd"/>
+          <path d="M7 0h2v5H7zm0 11h2v5H7zM0 7h5v2H0zm11 0h5v2h-5zM7 7h2v2H7z"/>
+        </svg>
+        <div><strong>Real-Time Tracking</strong><span>OpenCV · Multi-Target &amp; Face</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+          <path d="M1 1h2v12h12v2H1zm4 8h2v3H5zm4-3h2v6H9zm4-4h2v10h-2z"/>
+        </svg>
+        <div><strong>Model Evaluation</strong><span>Python · EDA · Precision/<wbr>Recall</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+          <path d="M0 2h16v12H0zm2 3v7h12V5z" fill-rule="evenodd"/>
+          <path d="M3 6h2v1h1v1h1v1H6v1H5v1H3v-1h1V9h1V8H4V7H3zm5 4h4v1H8z"/>
+        </svg>
+        <div><strong>Linux &amp; Automation</strong><span>Arch Linux · Bash · Git</span></div>
+      </li>
+    </ul>
+  </template>
+
+  <template id="amanah">
+    <p>Indie Game Dev · Dec 2026–Present</p>
+    <p class="private">[ PRIVATE ]</p>
+    <div class="devlog">Devlog screenshot</div>
+  </template>
+
+  <div id="flash" role="dialog" aria-modal="true" aria-labelledby="flash-title">
+    <div class="flash-card">
+      <img src="sprites/ash.png" width="100" height="96" alt="Smoking pixel-art ash pile">
+      <p id="flash-title">my bad.</p>
+      <p>(Dave did not survive.)</p>
+      <button id="enter" type="button" hidden>[ ENTER ALLEY ]</button>
+    </div>
+  </div>
+</body>
+</html>
